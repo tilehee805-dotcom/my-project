@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Vision</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+color:white;
+overflow-x:hidden;
+background:linear-gradient(-45deg,#0f0f1a,#1a1a2e,#16213e,#0f3460);
+background-size:400% 400%;
+animation:gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+width:100%;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav h1{
+font-family:'Orbitron',sans-serif;
+font-size:24px;
+background:linear-gradient(45deg,cyan,magenta);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:cyan;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+padding:20px;
+}
+
+.hero h2{
+font-size:55px;
+font-family:'Orbitron',sans-serif;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px cyan;}
+to{text-shadow:0 0 30px magenta;}
+}
+
+.hero p{
+margin-top:20px;
+opacity:0.8;
+font-size:18px;
+}
+
+.hero-btn{
+margin-top:40px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,cyan,magenta);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.hero-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px cyan;
+}
+
+/* SECTION */
+
+.section{
+padding:120px 50px;
+text-align:center;
+}
+
+.section h3{
+font-size:40px;
+margin-bottom:60px;
+font-family:'Orbitron',sans-serif;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.card{
+width:300px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+transition:0.4s;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-15px);
+box-shadow:0 0 30px magenta;
+}
+
+.card::before{
+content:'';
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:linear-gradient(45deg,transparent,rgba(255,255,255,0.1),transparent);
+transform:rotate(25deg);
+transition:0.5s;
+}
+
+.card:hover::before{
+left:100%;
+}
+
+/* FOOTER */
+
+footer{
+padding:60px 20px;
+text-align:center;
+background:rgba(0,0,0,0.6);
+margin-top:50px;
+}
+
+footer h4{
+font-family:'Orbitron',sans-serif;
+margin-bottom:15px;
+}
+
+footer p{
+opacity:0.7;
+font-size:14px;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.3s;
+z-index:2000;
+}
+
+.modal.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.modal-content{
+background:#1a1a2e;
+padding:40px;
+border-radius:20px;
+width:90%;
+max-width:500px;
+text-align:center;
+position:relative;
+animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+from{transform:scale(0.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.close{
+position:absolute;
+top:15px;
+right:20px;
+font-size:25px;
+cursor:pointer;
+}
+
+.order-btn{
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,cyan,magenta);
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.order-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px cyan;
+}
+
+/* ADAPTIVE */
+
+@media(max-width:768px){
+.hero h2{font-size:32px;}
+.section{padding:80px 20px;}
+.section h3{font-size:28px;}
+.card{width:100%;max-width:350px;}
+nav{padding:20px;}
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<h1>FUTURE</h1>
+<div>
+<a href="#features">Возможности</a>
+<a href="#why">Почему мы</a>
+</div>
+</nav>
+
+<section class="hero">
+<h2>Будущее уже здесь</h2>
+<p>Создаём цифровые решения нового уровня</p>
+<button class="hero-btn" onclick="document.getElementById('features').scrollIntoView()">Начать проект</button>
+</section>
+
+<section class="section" id="features">
+<h3>Наши возможности</h3>
+<div class="cards">
+
+<div class="card" onclick="openModal('speed')">
+<h4>⚡ Скорость</h4>
+<p>Высокая производительность проектов.</p>
+</div>
+
+<div class="card" onclick="openModal('design')">
+<h4>🎨 Дизайн</h4>
+<p>Современный и мощный визуал.</p>
+</div>
+
+<div class="card" onclick="openModal('scale')">
+<h4>🚀 Масштаб</h4>
+<p>Готовность к большим нагрузкам.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="why">
+<h3>Почему выбирают нас</h3>
+<div class="cards">
+
+<div class="card">
+<h4>🧠 Инновации</h4>
+<p>Используем технологии будущего уже сегодня.</p>
+</div>
+
+<div class="card">
+<h4>🔒 Безопасность</h4>
+<p>Надёжная архитектура и защита данных.</p>
+</div>
+
+<div class="card">
+<h4>🤝 Поддержка</h4>
+<p>Всегда на связи и готовы помочь.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<h4>Future Vision</h4>
+<p>© 2026 Future Vision | Сделано мощно 💎</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<h2 id="modal-title"></h2>
+<p id="modal-text"></p>
+<button class="order-btn" onclick="orderNow()">Заказать</button>
+</div>
+</div>
+
+<script>
+
+const modal = document.getElementById("modal");
+const title = document.getElementById("modal-title");
+const text = document.getElementById("modal-text");
+
+function openModal(type){
+modal.classList.add("active");
+
+if(type === "speed"){
+title.innerText = "⚡ Скорость";
+text.innerText = "Мы создаём сверхбыстрые сайты с оптимизацией и мгновенной загрузкой.";
+}
+
+if(type === "design"){
+title.innerText = "🎨 Дизайн";
+text.innerText = "Уникальный современный дизайн с анимациями и эффектами нового поколения.";
+}
+
+if(type === "scale"){
+title.innerText = "🚀 Масштаб";
+text.innerText = "Проекты, готовые к росту бизнеса и большим нагрузкам.";
+}
+}
+
+function closeModal(){
+modal.classList.remove("active");
+}
+
+function orderNow(){
+alert("Спасибо за заказ! Мы свяжемся с вами 🚀");
+closeModal();
+}
+
+window.onclick = function(e){
+if(e.target === modal){
+closeModal();
+}
+}
+
+</script>
+
+</body>
+</html>
